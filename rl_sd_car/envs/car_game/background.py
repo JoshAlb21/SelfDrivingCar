@@ -1,43 +1,24 @@
+"""Track bitmap and vectorized geometric collision/sensor queries."""
+import numpy as np
 import pygame
-from PIL import Image
 
 
 class Background(pygame.sprite.Sprite):
-
     def __init__(self, image_file, location):
-        pygame.sprite.Sprite.__init__(self)  # call Sprite initializer
+        super().__init__()
         self.image = pygame.image.load(image_file)
-        self.rect = self.image.get_rect()
-        self.rect.left, self.rect.top = location
+        self.rect = self.image.get_rect(topleft=location)
+        # Exact white is the drivable road in the original bitmap.
+        # Pygame surfarray uses [x,y,channel]; store conventional [y,x].
+        rgb = pygame.surfarray.array3d(self.image)
+        self.road_mask = np.all(rgb == 255, axis=2).T.copy()
+        self.height, self.width = self.road_mask.shape
 
-    def get_pixel(self):
-
-        width, height = self.image.get_size()
-        white_pix = []
-        corner_pix = []
-        green_pix = []
-
-        for x in range(1, width-1):
-            for y in range(1, height-1):
-
-                # check for white
-                if self.image.get_at((x, y))[:3] == (255, 255, 255):
-                    white_pix.append([x, y])
-
-                # check env
-                n_black = 0
-                env = [self.image.get_at((x-1, y-1))[:3], self.image.get_at((x, y-1))[:3], self.image.get_at((x+1, y-1))[:3],
-                       self.image.get_at(
-                           (x-1, y))[:3], self.image.get_at((x+1, y))[:3], self.image.get_at((x-1, y+1))[:3],
-                       self.image.get_at((x, y+1))[:3], self.image.get_at((x+1, y+1))[:3]]
-                for i in env:
-                    if i == (0, 0, 0):
-                        n_black += 1
-                if n_black != 0 and self.image.get_at((x, y))[:3] == (255, 255, 255):
-                    corner_pix.append([x, y])
-
-                # check green
-                if self.image.get_at((x, y))[:3] == (34, 177, 76):
-                    green_pix.append([x, y])
-
-        return white_pix, corner_pix, green_pix
+    def are_road(self, x, y):
+        """Return boolean mask on rounded pixel coordinates, outside = false."""
+        x = np.rint(x).astype(np.int32)
+        y = np.rint(y).astype(np.int32)
+        inside = (x >= 0) & (y >= 0) & (x < self.width) & (y < self.height)
+        return inside & self.road_mask[
+            np.clip(y, 0, self.height - 1), np.clip(x, 0, self.width - 1)
+        ]

@@ -1,16 +1,22 @@
 {
     "game": {
-        "screen_widht": 1600,
+        "screen_width": 1600,
         "screen_height": 920,
         "fps": 60,
         "ppu": 40
     },
+    "car": {
+        "length": 1.6,
+        "max_steering": 32.0,
+        "max_acceleration": 4.5,
+        "max_velocity": 11.0,
+        "steering_rate": 120.0,
+        "brake_deceleration": 8.0,
+        "coast_deceleration": 1.2,
+        "acceleration_rate": 18.0,
+        "reverse_velocity": 3.0
+    },
     "rl_config": {
-        "preprocessing_queue": [
-            "preprocessing.scale_and_center",
-            "preprocessing.dot_reduction",
-            "preprocessing.connect_lines"
-        ],
         "human_input": false
     }
 }

@@ -1,89 +1,65 @@
-PROJEKT IST AKTUELL IN ARBEIT
-WORK IN PROGRESS
+# SelfDrivingCar — deterministic 2-D simulator and reinforcement learning
 
-[![Product Name Screen Shot][product-screenshot]](https://www.pygame.org/news)
+A small Pygame driving game on the original hand-drawn road bitmap. Drive it with the keyboard or train a policy. The v1 environment fixes the original headless-training bug and uses a reproducible simulation timestep, signed progress reward, and separate rendering.
 
+## Quick start
 
-# Explanation
+Python 3.10+ (tested with Python 3.12.16; Pygame 2.6.1, Gymnasium 1.2.3, PyTorch 2.8 CPU, Stable-Baselines3 and SB3-Contrib 2.7.1).
 
-## Distance Sensor
-The green lines represent the distance sensors. Their origin is in the center of the vehicle. They calculate the distance from the vehicle to the lane marking (here in black). The distance is calculated via the intersection of the sensor line (corresponds to a vector in 2D) with the approximated border line. If the sensor does not find an intersection point, the sensor value is set to a default value (e.g. -1).<br>
-Later we can use the distance information for the implementation of the reinforcement model. The agent needs information (observations) about our custom environment.
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -e '.[rl,test]'
+python run_rl_env.py --mode manual
+```
 
-## Steering
-Who is driving the car? The car can be controlled manually. In addition, a mode can be activated in which the RL agent controls the car to get the maximum reward (currently being trained).
+**Controls:** Up accelerates; Down brakes, then reverses after stopping. Left/Right turn; steering returns smoothly to center. Space brakes, Backspace resets. Close the window to quit. The original sprite and track are retained. The model is a simplified kinematic bicycle, not a real-world vehicle dynamics model.
 
-## Reinforcement Learning
+Try a rule-based pure-pursuit diagnostic (not a learned policy):
 
-The information available to the agent (as observations):
-* vehicle speed
-* rotation around the vehicle vertical axis (Gierrate / yaw angle)
-* distances of the sensors (number can be increased as desired)
+```bash
+python run_rl_env.py --mode reference --steps 600
+```
 
-## Starting Point
-random to increase generalisation
-with random speed and (random orientation)
+Run the Gymnasium API without a display:
 
-### Are we 'done'?
-How do we know that an episode (everything between an initial and terminal state) is finished ?
-If the car is not moving with a mean velocity of 0.1 over the last 200 frame or is more than 50 frames of track, we reset the environment
+```python
+import gymnasium as gym
+import rl_sd_car
+env = gym.make("sd-v1", action_mode="continuous", render_mode=None)
+obs, info = env.reset(seed=42)
+obs, reward, terminated, truncated, info = env.step([1.0, 0.0])
+env.close()
+```
 
+## What changed?
 
-# Parameter
-ppu: pixel per unit ratio
-pixel_length of car/meter length of car
+The previous v0 environment advanced physics inside `render()`. Training called `SdCarEnv()` with the default `render_mode=None`, so no action moved the car; the episode immediately truncated because the reset track history was false. Rendering twice in human mode also introduced unreported transitions. The new `step` performs six 60 Hz simulation substeps regardless of rendering, calculates observations and reward on the resulting state, and returns separate terminal/truncation flags. Rendering is read-only except window event handling.
 
-## 1.Step
-install package:
-pip install -e SelfDrivingCar
+- **Physics:** signed longitudinal speed in m/s; midpoint bicycle integration, curvature tan(steering)/wheelbase; bounded acceleration, braking, coasting, steering rate and smooth centering. Manual reverse allowed, RL forward only. Road is a cached white-pixel mask; collision checks the rotated footprint every substep. Raycast distances normalized to [0,1] and computed at the current pose.
+- **Actions:** 9 discrete throttle × steering combinations, or a continuous two-vector `[throttle, steering]` in [-1,1]. Positive steering = left, negative throttle = braking.
+- **State:** float32 vector of 19 bounded values: seven lidar distances, speed/steering/acceleration, lateral tracking error, relative heading sin/cos, and relative directions to route lookahead points at 2/4/6 m. The virtual map and manually traced centerline are known to the agent; this is map-guided control, not perception-only or autonomous route discovery.
+- **Reward:** actual signed route progress (m), small elapsed time and lateral deviation penalties, collision/stall penalties, bonus for completing one full lap. No speed-only bonus or positive reward for standing still.
+- **Episode:** seeded random start/heading/speed perturbations along the original closed route. Task success, collision or stall terminate; step budget truncates. No rendering required for training. Window close truncates interactive play.
+- **Evaluation:** select checkpoints by development lap completion rate, then progress and return. Test independently on fixed unseen start seeds on the **same track**, not new tracks. No demonstrations supplied to RL training.
 
-## 2.Step
-create an instance of the environment with
-gym.make('rl_sd_car:sd-v0')
+## Train and evaluate
 
+Algorithms implemented through official SB3/SB3-Contrib libraries: DQN and QR-DQN (discrete), PPO, SAC, TQC, CrossQ (continuous). They are not asserted universally state of the art. Reference controller is only a sanity check.
 
-## Action Space
+```bash
+python train_rl_env.py --algo qrdqn --steps 60000 --seed 42 --out runs
+python -m rl_sd_car.benchmark evaluate --algo qrdqn --model runs/qrdqn-seed42/best.zip --output runs/qrdqn-seed42/test.json
+python run_trained_model.py --algo qrdqn --model runs/qrdqn-seed42/best.zip
+python -m pytest -q
+```
 
-Define an action space
-self.action_space = spaces.Discrete(6,)
+Use `--algo dqn|qrdqn|ppo|sac|tqc|crossq`. Training is headless (no display necessary), saves local development history, best checkpoint, final model, and replay buffer for resuming off-policy learning. Use `--resume` in the same run directory only after a fully finished run. This continues weights and replay but does not restore all RNG states or exact original learning-rate/exploration scheduling. Set `--headless` when evaluating from a terminal without graphics. Training/testing are local; no W&B or remote monitoring is initialized.
 
-left
-right
-up
-down
-brake
-nothing
+The old `model/dqn_rl_car1.zip`, `callback/best_model.zip`, and `setup/requirements.txt` are historical artifacts. They used incompatible v0 states/actions and should **not** be loaded into sd-v1. The old monitor data is retained for comparison, not evidence of valid v1 learning.
 
-## Observation Space
+See the benchmark results in `model/v1/` when available. Model checkpoint files use executable Python serialization; load only trusted checkpoints from this project.
 
-Define observation space
+## Original project image
 
-velocity (euclidian norm) [0, 20]
-angle [0,360]
-distance1 [0,1]
-distance2 [0,1]
-(later maybe more distance sensors)
-
-<!-- MARKDOWN LINKS & IMAGES -->
-[product-screenshot]: images/env_road.png
-
-# How to start
-
-## scripts
-
-run_rl_env.py
--> run environment ("loop"-mode)
-e.g. for testing purposes/ print information etc.
-
-train_rl_env.py
--> train a reinforcement model of your choice ("train"-mode)
-
-run_trained_model.py
--> allows you to run a trained reinforcement learning model in a Gymnasium environment.
-evaluate the performance of the trained model and observe its behavior in the environment.
-
-
-### Bug Fixes
-pip install stable-baselines3==2.0.0a5
-
-add to requirements.txt
+![Original track](images/env_road.png)

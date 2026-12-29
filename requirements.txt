@@ -1,0 +1,8 @@
+# Tested Python 3.12.16; torch 2.8 CPU. Install the matched torch CPU/GPU build for your machine first.
+gymnasium==1.2.3
+pygame==2.6.1
+stable-baselines3==2.7.1
+sb3-contrib==2.7.1
+numpy>=1.24
+scipy>=1.10
+pytest>=8

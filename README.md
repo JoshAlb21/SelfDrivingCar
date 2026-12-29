@@ -50,7 +50,7 @@ Algorithms implemented through official SB3/SB3-Contrib libraries: DQN and QR-DQ
 ```bash
 python train_rl_env.py --algo qrdqn --steps 60000 --seed 42 --out runs
 python -m rl_sd_car.benchmark evaluate --algo qrdqn --model runs/qrdqn-seed42/best.zip --output runs/qrdqn-seed42/test.json
-python run_trained_model.py --algo qrdqn --model runs/qrdqn-seed42/best.zip
+python run_trained_model.py --algo tqc --model model/v1/tqc.zip
 python -m pytest -q
 ```
 
@@ -58,7 +58,7 @@ Use `--algo dqn|qrdqn|ppo|sac|tqc|crossq`. Training is headless (no display nece
 
 The old `model/dqn_rl_car1.zip`, `callback/best_model.zip`, and `setup/requirements.txt` are historical artifacts. They used incompatible v0 states/actions and should **not** be loaded into sd-v1. The old monitor data is retained for comparison, not evidence of valid v1 learning.
 
-See the benchmark results in `model/v1/` when available. Model checkpoint files use executable Python serialization; load only trusted checkpoints from this project.
+See [the verified benchmark and private checkpoint instructions](model/v1/README.md). The development-selected TQC achieved 20/20 held-out laps. Trained serialized policy files are delivered to the owner separately; copy the trusted checkpoint into model/v1 before using the inference command, or train it locally. Model checkpoint files use executable Python serialization; load only trusted checkpoints from this project.
 
 ## Original project image
 

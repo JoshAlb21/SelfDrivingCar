@@ -1,0 +1,312 @@
+{
+  "test_protocol": "20 unseen randomized starts on the same road, 8 dev starts, deterministic replay; development selection first",
+  "selected": "tqc-seed42",
+  "best_discrete": "qrdqn-seed42",
+  "best_continuous": "tqc-seed42",
+  "runs": [
+    {
+      "run": "crossq-seed42",
+      "algo": "crossq",
+      "seed": 42,
+      "budget": 40000,
+      "selected_step": 10000,
+      "dev": {
+        "success_rate": 1.0,
+        "mean_lap_fraction": 1.0,
+        "mean_return": 141.7926427911863
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_lap_fraction": 1.0,
+        "mean_progress_m": 131.43716406364467,
+        "mean_return": 141.7174903681083,
+        "mean_steps": 191.45,
+        "mean_speed_mps": 6.039023149334129,
+        "mean_abs_lateral_m": 0.5817694011973586,
+        "mean_abs_steer_change_deg": 6.853669233811456,
+        "success_steps": 191.45
+      }
+    },
+    {
+      "run": "crossq-seed43",
+      "algo": "crossq",
+      "seed": 43,
+      "budget": 30000,
+      "selected_step": 30000,
+      "dev": {
+        "success_rate": 1.0,
+        "mean_lap_fraction": 1.0,
+        "mean_return": 142.54869632615748
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "collision_rate": 0.05,
+        "mean_lap_fraction": 0.9518781704433396,
+        "mean_progress_m": 125.10058891463214,
+        "mean_return": 135.10444328618678,
+        "mean_steps": 151.75,
+        "mean_speed_mps": 7.208347334987245,
+        "mean_abs_lateral_m": 0.591708248259659,
+        "mean_abs_steer_change_deg": 5.950074655878543,
+        "success_steps": 159.21052631578948
+      }
+    },
+    {
+      "run": "dqn-seed42",
+      "algo": "dqn",
+      "seed": 42,
+      "budget": 60000,
+      "selected_step": 50000,
+      "dev": {
+        "success_rate": 0.625,
+        "mean_lap_fraction": 0.9425246888945693,
+        "mean_return": 126.75348509789579
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 0.35,
+        "collision_rate": 0.65,
+        "mean_lap_fraction": 0.6888921092309104,
+        "mean_progress_m": 90.46184015409351,
+        "mean_return": 87.11760791908799,
+        "mean_steps": 89.6,
+        "mean_speed_mps": 9.28631664025407,
+        "mean_abs_lateral_m": 0.42138243663754305,
+        "mean_abs_steer_change_deg": 8.881700903693643,
+        "success_steps": 127.28571428571429
+      }
+    },
+    {
+      "run": "dqn-seed43",
+      "algo": "dqn",
+      "seed": 43,
+      "budget": 60000,
+      "selected_step": 30000,
+      "dev": {
+        "success_rate": 0.875,
+        "mean_lap_fraction": 0.9654571776928739,
+        "mean_return": 135.90219085831336
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 0.35,
+        "collision_rate": 0.65,
+        "mean_lap_fraction": 0.6098841163530329,
+        "mean_progress_m": 80.05532836072082,
+        "mean_return": 76.82172935492488,
+        "mean_steps": 85.8,
+        "mean_speed_mps": 8.518931402399826,
+        "mean_abs_lateral_m": 0.40204948007915037,
+        "mean_abs_steer_change_deg": 8.07003786423325,
+        "success_steps": 136.71428571428572
+      }
+    },
+    {
+      "run": "extended/ppo-seed42",
+      "algo": "ppo",
+      "seed": 42,
+      "budget": 122880,
+      "selected_step": 120000,
+      "dev": {
+        "success_rate": 1.0,
+        "mean_lap_fraction": 1.0,
+        "mean_return": 142.93124334583982
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_lap_fraction": 1.0,
+        "mean_progress_m": 131.42680414508737,
+        "mean_return": 142.95304390472842,
+        "mean_steps": 147.55,
+        "mean_speed_mps": 8.212595050729377,
+        "mean_abs_lateral_m": 0.44287844199445825,
+        "mean_abs_steer_change_deg": 9.114681749213982,
+        "success_steps": 147.55
+      }
+    },
+    {
+      "run": "ppo-seed42",
+      "algo": "ppo",
+      "seed": 42,
+      "budget": 61440,
+      "selected_step": 61440,
+      "dev": {
+        "success_rate": 0.375,
+        "mean_lap_fraction": 0.7329212847860386,
+        "mean_return": 93.11930093815417
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 0.4,
+        "collision_rate": 0.6,
+        "mean_lap_fraction": 0.8302862437248946,
+        "mean_progress_m": 109.05161816058062,
+        "mean_return": 106.1589558117976,
+        "mean_steps": 120.0,
+        "mean_speed_mps": 8.51694037378336,
+        "mean_abs_lateral_m": 0.5160273964042025,
+        "mean_abs_steer_change_deg": 8.14367197514531,
+        "success_steps": 144.375
+      }
+    },
+    {
+      "run": "qrdqn-seed42",
+      "algo": "qrdqn",
+      "seed": 42,
+      "budget": 60000,
+      "selected_step": 50000,
+      "dev": {
+        "success_rate": 1.0,
+        "mean_lap_fraction": 1.0,
+        "mean_return": 142.96212736699113
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 0.75,
+        "collision_rate": 0.25,
+        "mean_lap_fraction": 0.8604531730710265,
+        "mean_progress_m": 113.12694862098098,
+        "mean_return": 118.94239557905712,
+        "mean_steps": 128.7,
+        "mean_speed_mps": 8.227755322701928,
+        "mean_abs_lateral_m": 0.35109501901826046,
+        "mean_abs_steer_change_deg": 8.289961640669617,
+        "success_steps": 148.53333333333333
+      }
+    },
+    {
+      "run": "qrdqn-seed43",
+      "algo": "qrdqn",
+      "seed": 43,
+      "budget": 60000,
+      "selected_step": 60000,
+      "dev": {
+        "success_rate": 0.75,
+        "mean_lap_fraction": 0.9072559098513074,
+        "mean_return": 124.83455622970456
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 0.8,
+        "collision_rate": 0.2,
+        "mean_lap_fraction": 0.8783112314196438,
+        "mean_progress_m": 115.36296511153994,
+        "mean_return": 122.39523950355795,
+        "mean_steps": 130.25,
+        "mean_speed_mps": 8.32046914804336,
+        "mean_abs_lateral_m": 0.35444343670741574,
+        "mean_abs_steer_change_deg": 7.711175603198157,
+        "success_steps": 146.0625
+      }
+    },
+    {
+      "run": "sac-seed42",
+      "algo": "sac",
+      "seed": 42,
+      "budget": 60000,
+      "selected_step": 50000,
+      "dev": {
+        "success_rate": 1.0,
+        "mean_lap_fraction": 1.0,
+        "mean_return": 143.24341563883172
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_lap_fraction": 1.0,
+        "mean_progress_m": 131.52463429518025,
+        "mean_return": 143.04714898352847,
+        "mean_steps": 147.7,
+        "mean_speed_mps": 8.056486232017495,
+        "mean_abs_lateral_m": 0.443233001286176,
+        "mean_abs_steer_change_deg": 7.130784298128861,
+        "success_steps": 147.7
+      }
+    },
+    {
+      "run": "tqc-seed42",
+      "algo": "tqc",
+      "seed": 42,
+      "budget": 60000,
+      "selected_step": 50000,
+      "dev": {
+        "success_rate": 1.0,
+        "mean_lap_fraction": 1.0,
+        "mean_return": 143.53905009917597
+      },
+      "test": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "collision_rate": 0.0,
+        "mean_lap_fraction": 1.0,
+        "mean_progress_m": 131.6636112287409,
+        "mean_return": 143.63262195691112,
+        "mean_steps": 130.25,
+        "mean_speed_mps": 9.21396661796761,
+        "mean_abs_lateral_m": 0.40898368394609497,
+        "mean_abs_steer_change_deg": 7.903875763315763,
+        "success_steps": 130.25
+      }
+    }
+  ],
+  "baselines": {
+    "random_discrete": {
+      "episodes": 20,
+      "success_rate": 0.0,
+      "collision_rate": 0.35,
+      "mean_lap_fraction": 0.020411813047597573,
+      "mean_progress_m": 2.673773813786602,
+      "mean_return": -7.60319279214959,
+      "mean_steps": 152.2,
+      "mean_speed_mps": 0.3462752207522054,
+      "mean_abs_lateral_m": 0.3903731469891964,
+      "mean_abs_steer_change_deg": 9.974233888036668,
+      "success_steps": null
+    },
+    "pure_pursuit_discrete": {
+      "episodes": 20,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "mean_lap_fraction": 1.0,
+      "mean_progress_m": 131.17344338598969,
+      "mean_return": 135.06437866051402,
+      "mean_steps": 526.8,
+      "mean_speed_mps": 2.476131033992622,
+      "mean_abs_lateral_m": 0.13594842741476815,
+      "mean_abs_steer_change_deg": 3.7230271182424888,
+      "success_steps": 526.8
+    },
+    "random_continuous": {
+      "episodes": 20,
+      "success_rate": 0.0,
+      "collision_rate": 0.7,
+      "mean_lap_fraction": 0.03128361168225936,
+      "mean_progress_m": 4.09788692075732,
+      "mean_return": -9.00973195402815,
+      "mean_steps": 195.7,
+      "mean_speed_mps": 0.5413850324987144,
+      "mean_abs_lateral_m": 0.45284838539616584,
+      "mean_abs_steer_change_deg": 9.773196361707962,
+      "success_steps": null
+    },
+    "pure_pursuit_continuous": {
+      "episodes": 20,
+      "success_rate": 1.0,
+      "collision_rate": 0.0,
+      "mean_lap_fraction": 1.0,
+      "mean_progress_m": 131.1343708379463,
+      "mean_return": 137.0921238531651,
+      "mean_steps": 436.45,
+      "mean_speed_mps": 2.9895377057613595,
+      "mean_abs_lateral_m": 0.08970954806617461,
+      "mean_abs_steer_change_deg": 1.3609540998205947,
+      "success_steps": 436.45
+    }
+  }
+}
